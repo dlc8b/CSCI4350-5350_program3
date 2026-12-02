@@ -35,6 +35,13 @@ def make_drop_list(args, id_column):
     return drop_list # if there are none, it returns an empty list
 
 
+def run_kmeans(args):
+    
+def run_linreg(args):
+    
+def run_tree(args):
+    
+
 
 def main():
     parser = argparse.ArgumentParser(description="run an assignment experiment")
