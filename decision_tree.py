@@ -42,7 +42,7 @@ def information_gain(rows,target,groups):
 
 #split function calculates the weighted entropy of a split in a decision tree
 def split(groups):
-    # Calculate split information from the proportions of rows in each group.
+    #calculate split information from the proportions of rows in each group.
     total = sum(len(group) for group in groups)
     if total == 0:
         return 0.0
@@ -55,18 +55,18 @@ def split(groups):
         result -= weight * math.log2(weight)
     return result
 
-# Calculate the gain ratio of a split in a decision tree.
+#calculate the gain ratio of a split in a decision tree.
 def gain_ratio(rows, target, groups):
-    # Calculate the information gain of the split
+    #calculate the information gain of the split
     gain = information_gain(rows, target, groups)
-    # Calculate the split information of the split
+    # calculate the split information of the split
     splited = split(groups)
     
-    # If the split information is 0, return 0.0 to avoid division by zero
+    # if the split information is 0, return 0.0 to avoid division by zero
     if splited == 0:
         return 0.0
     
-    # Return the gain ratio as the information gain divided by the split information
+    #return the gain ratio as the information gain divided by the split information
     return gain / splited
 
 #what is the most common label in the dataset, used for majority voting in decision trees
@@ -75,7 +75,7 @@ def majority_class(rows,target):
     for row in rows:
         label = row[target]
         counts[label] = counts.get(label, 0) + 1
-    # Return the label with the highest count (majority class) from the counts dictionary
+    # return the label with the highest count (majority class) from the counts dictionary
     return sorted(counts, key=lambda x: counts[x], reverse=True)[0]
 #the best split function finds the best feature and threshold to split the dataset based on the specified criterion
 def best_split(rows, feature, target, criterion, featureTypes):
