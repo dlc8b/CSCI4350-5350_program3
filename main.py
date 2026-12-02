@@ -2,6 +2,7 @@
 
 import argparse
 import math
+from pathlib import Path
 from data_utils import read_csv, accuracy, rmse, r2, standardize, purity
 from decision_tree import make_tree, predict_tree, print_tree, count_nodes
 from linear_regression import recipe, predict, gradient_descent, convert_coefficients
@@ -9,18 +10,22 @@ from kmeans import kmeans, elbow
 
 
 # identifier for file names and column names for each algorithm
-TREE_TRAIN = "loan_train.csv"
-TREE_TEST = "loan_test.csv"
+
+#cant find data folder just by path, so use this to get the path to the data folder relative to this file
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+TREE_TRAIN = DATA_DIR / "loan_train.csv"
+TREE_TEST = DATA_DIR / "loan_test.csv"
 TREE_TARGET = "approved"
 TREE_ID = "applicant_id"
 
-LINREG_TRAIN = "house_train.csv"
-LINREG_TEST = "house_test.csv"
+LINREG_TRAIN = DATA_DIR / "house_train.csv"
+LINREG_TEST = DATA_DIR / "house_test.csv"
 LINREG_TARGET = "price_k"
 LINREG_ID = None
 
-KMEANS_FILE = "customers.csv"
-KMEANS_SEGMENTS = "customers_true_segments.csv"
+KMEANS_FILE = DATA_DIR / "customers.csv"
+KMEANS_SEGMENTS = DATA_DIR / "customers_true_segments.csv"
 KMEANS_ID = "customer_no"
 
 

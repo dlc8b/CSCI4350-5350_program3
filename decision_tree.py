@@ -42,18 +42,17 @@ def information_gain(rows,target,groups):
 
 #split function calculates the weighted entropy of a split in a decision tree
 def split(groups):
-    #calculate the total number of rows in all groups
+    # Calculate split information from the proportions of rows in each group.
     total = sum(len(group) for group in groups)
     if total == 0:
         return 0.0
-    
+
     result = 0.0
-    #for each group, calculate the weighted entropy of the group and add it to the total weighted entropy
     for group in groups:
         if not group:
             continue
         weight = len(group) / total
-        result += weight * entropy([row[-1] for row in group])
+        result -= weight * math.log2(weight)
     return result
 
 # Calculate the gain ratio of a split in a decision tree.
@@ -87,14 +86,14 @@ def best_split(rows, feature, target, criterion, featureTypes):
     for f in feature:
         if featureTypes[f] == 'numeric':
             #get the unique values of the feature and sort them
-            values = sorted(set(row[f] for row in rows))
+            values = sorted(set(float(row[f]) for row in rows))
             #for all pairs
             for i in range(len(values) - 1):
                 #calculate the threshold as the average of two consecutive values
                 threshold = (values[i] + values[i + 1]) / 2
                 #split the dataset into left and right groups based on the threshold
-                left = [row for row in rows if row[f] <= threshold]
-                right = [row for row in rows if row[f] > threshold]
+                left = [row for row in rows if float(row[f]) <= threshold]
+                right = [row for row in rows if float(row[f]) > threshold]
                 groups = [left, right]
                 #calculate the information gain of the split
                 gain = information_gain(rows, target, groups)
@@ -143,7 +142,7 @@ def make_tree(rows,feature,target,criterion="gain",maxdepth=None,minsplit=2,dept
     majority = majority_class(rows, target)
     #pure node, all labels are the same
     if len(set(labels)) == 1:
-        return {"class": labels[0], "Majority": majority, "count": len(rows)}
+        return {"label": labels[0], "Majority": majority, "count": len(rows)}
     #max depth reached or not enough samples to split
     if (maxdepth is not None and depth >= maxdepth):
         return {"label": majority, "Majority": majority, "count": len(rows)}
@@ -151,7 +150,7 @@ def make_tree(rows,feature,target,criterion="gain",maxdepth=None,minsplit=2,dept
     if len(rows) < minsplit:
         return {"label": majority, "Majority": majority, "count": len(rows)}
     #this is where we find the best split for the current node
-    spot = split(rows, feature, target, criterion, featureTypes)
+    spot = best_split(rows, feature, target, criterion, featureTypes)
     if spot is None:
         return {"label": majority, "Majority": majority, "count": len(rows)}
     node = {"feature": spot["feature"], "type": spot["type"], "Majority": majority, "count": len(rows), "children": {}}
@@ -163,7 +162,7 @@ def make_tree(rows,feature,target,criterion="gain",maxdepth=None,minsplit=2,dept
         node["children"]["right"] = make_tree(spot["groups"]["right"], feature, target, criterion, maxdepth, minsplit, depth + 1, featureTypes)
     #if the feature is categorical, we create a child node for each value in the feature and recursively call make_tree on each group
     else:
-        for value, group in spot["groups"].items():
+        for value, group in zip(spot["values"], spot["groups"]):
             node["children"][value] = make_tree(group, feature, target, criterion, maxdepth, minsplit, depth + 1, featureTypes)
     return node
 #predict the label for a single row using the decision tree
@@ -176,6 +175,7 @@ def predict_tree(tree, row):
     value = row[feature]
     #if the feature is numeric, we compare the value to the threshold and traverse the left or right child accordingly
     if tree["type"] == "numeric":
+        value = float(value)
         if value <= tree["threshold"]:
             return predict_tree(tree["children"]["left"], row)
         else:
