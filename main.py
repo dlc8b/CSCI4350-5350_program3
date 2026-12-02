@@ -36,6 +36,16 @@ def make_drop_list(args, id_column):
 
 
 def run_kmeans(args):
+    # open file
+    rows = read_csv(KMEANS_FILE)
+    segment_rows = read_csv(KMEANS_SEGMENTS)
+    # match each true segment to its customer using customer_no
+    # the customer id is never a feature, so always leave it out
+    # build the points and keep the true segments for purity
+    # run on the raw data first
+    labels, centers, sse = kmeans(points, args.k, args.seed)
+    # then on standardized data if asked (empty list because there is no test set) (if args.standardize == True)
+    # print sse for k = 1 through 8 if asked (args.elbow)
     
 def run_linreg(args):
     
