@@ -184,3 +184,12 @@ def gradient_descent(x, y, rate=0.1, iterations=2000):
         bias = bias - rate * error_total / len(y)
 
     return weights, bias, history
+
+def convert_coefficients(slopes, intercept, means, scales):
+    # turn coefficients learned on standardized data back into original units
+    new_slopes = []
+    new_intercept = intercept
+    for j in range(len(slopes)):
+        new_slopes.append(slopes[j] / scales[j])
+        new_intercept = new_intercept - slopes[j] * means[j] / scales[j]
+    return new_slopes, new_intercept
