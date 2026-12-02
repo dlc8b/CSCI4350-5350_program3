@@ -35,7 +35,7 @@ def distance(a, b):
 
 
 def pick_starting_centers(points, k, rng):
-    # kmeans++ start: pick the first center at random, then pick the rest
+    # kmeans++ starts by picking the first center at random, then picking the rest
     # with a chance that grows with the distance to the closest center
 
     centers = []
