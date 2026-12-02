@@ -1,3 +1,12 @@
+# main.py
+
+import argparse
+import math
+from data_utils import read_csv, accuracy, rmse, r2, standardize, purity
+from decision_tree import # ADD FUNCTION OR CLASS HERE
+from linear_regression import recipe, predict, gradient_descent, convert_coefficients
+from kmeans import kmeans, elbow
+
 def main():
     parser = argparse.ArgumentParser(description="run an assignment experiment")
     parser.add_argument("--algo", choices=["tree", "linreg", "kmeans"])
