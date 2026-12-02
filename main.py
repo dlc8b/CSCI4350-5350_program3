@@ -3,9 +3,55 @@
 import argparse
 import math
 from data_utils import read_csv, accuracy, rmse, r2, standardize, purity
-from decision_tree import # ADD FUNCTION OR CLASS HERE
+from decision_tree import make_tree, predict_tree, print_tree
 from linear_regression import recipe, predict, gradient_descent, convert_coefficients
 from kmeans import kmeans, elbow
+
+
+# identifier for file names and column names for each algorithm
+TREE_TRAIN = "loan_train.csv"
+TREE_TEST = "loan_test.csv"
+TREE_TARGET = "approved"
+TREE_ID = "applicant_id"
+
+LINREG_TRAIN = "house_train.csv"
+LINREG_TEST = "house_test.csv"
+LINREG_TARGET = "price_k"
+LINREG_ID = None
+
+KMEANS_FILE = "customers.csv"
+KMEANS_SEGMENTS = "customers_true_segments.csv"
+KMEANS_ID = "customer_no"
+
+
+def make_drop_list(args, id_column):
+    # build the list of columns to leave out, from --drop and --drop-id
+    drop_list = []
+    if args.drop is not None:
+        for name in args.drop.split(","):
+            drop_list.append(name.strip())
+    if args.drop_id and id_column is not None:
+        drop_list.append(id_column)
+    return drop_list # if there are none, it returns an empty list
+
+
+def run_kmeans(args):
+    # open file
+    rows = read_csv(KMEANS_FILE)
+    segment_rows = read_csv(KMEANS_SEGMENTS)
+    # match each true segment to its customer using customer_no
+    # the customer id is never a feature, so always leave it out
+    # build the points and keep the true segments for purity
+    # run on the raw data first
+    labels, centers, sse = kmeans(points, args.k, args.seed)
+    # then on standardized data if asked (empty list because there is no test set) (if args.standardize == True)
+    # print sse for k = 1 through 8 if asked (args.elbow)
+    
+def run_linreg(args):
+    
+def run_tree(args):
+    
+
 
 def main():
     parser = argparse.ArgumentParser(description="run an assignment experiment")
