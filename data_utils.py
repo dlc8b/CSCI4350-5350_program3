@@ -50,3 +50,36 @@ def purity(labels, truth):
         group = [t for c, t in zip(labels, truth) if c == cluster]
         total += max(group.count(label) for label in set(group))
     return total / len(labels)
+#determine if a list of values is numeric or not
+def is_numeric(values):
+    if not values:
+        return False
+    #check if all values in the list can be converted to float, indicating they are numeric
+    try:
+        for value in values:
+            float(value)
+        return True
+    except (ValueError, TypeError):
+        return False
+#get the feature types of a dataset, excluding specified columns
+def get_feature_types(rows, excluded_columns=None):
+    if not rows:
+        return {}
+
+    if excluded_columns is None:
+        excluded_columns = []
+    feature_types = {}
+    #loop through each column in the first row of the dataset
+    for column in rows[0].keys():
+
+        if column in excluded_columns:
+            continue
+        #get the values for the current column from all rows
+        values = [row[column] for row in rows]
+        #determine if the values are numeric or categorical based on the is_numeric function
+        if is_numeric(values):
+            feature_types[column] = "numeric"
+        else:
+            feature_types[column] = "categorical"
+
+    return feature_types
