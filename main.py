@@ -48,9 +48,24 @@ def run_kmeans(args):
     # print sse for k = 1 through 8 if asked (args.elbow)
     
 def run_linreg(args):
+    # read csv and assign variables
+    train_rows = read_csv(LINREG_TRAIN)
+    test_rows = read_csv(LINREG_TEST)
+    drop_list = make_drop_list(args, LINREG_ID)
+    features = get_features(train_rows, LINREG_TARGET, drop_list)
+    # build x and y for both sets
+    x_train = []
+    y_train = []
+    # standardize if asked, using only the training numbers
+    # fit the model and locate any errors the algorithms raise
+    # convert back so the coefficients work on the original data (if args.standardize == True)
     
 def run_tree(args):
-    
+    # read csv and assign variables
+    train_rows = read_csv(TREE_TRAIN)
+    test_rows = read_csv(TREE_TEST)
+    drop_list = make_drop_list(args, TREE_ID)
+    features = get_features(train_rows, TREE_TARGET, drop_list)
 
 
 def main():
