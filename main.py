@@ -56,7 +56,10 @@ def run_linreg(args):
     # build x and y for both sets
     x_train = []
     y_train = []
-    # standardize if asked, using only the training numbers
+    # standardize if asked, using only the training numbers (if args.standardize == True)
+    train_in = x_train
+    if args.standardize:
+        train_in, test_in, means, scales = standardize(x_train, x_test)
     # fit the model and locate any errors the algorithms raise
     # convert back so the coefficients work on the original data (if args.standardize == True)
     
