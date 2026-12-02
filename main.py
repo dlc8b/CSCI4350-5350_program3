@@ -161,7 +161,7 @@ def run_tree(args):
         #run each experiment and print the results
         for experiment in experiments:
 
-            print(experiment["name:"])
+            print(experiment["name"])
             print()
 
             run_tree_experiment(trainRows, testRows, criterion=experiment["criterion"], drop_id=experiment["drop_id"], max_depth=experiment["max_depth"], show_tree=args.print_tree)
