@@ -30,9 +30,9 @@ def make_drop_list(args, id_column):
     if args.drop is not None:
         for name in args.drop.split(","):
             drop_list.append(name.strip())
-    if args.drop_id:
+    if args.drop_id and id_column is not None:
         drop_list.append(id_column)
-    return drop_list
+    return drop_list # if there are none, it returns an empty list
 
 
 
