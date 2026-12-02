@@ -25,7 +25,9 @@ def main():
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
     if args.all:
-        print("--all requires the provided assignment csv files. run individual commands to compare experiments.")
+        run_tree(args)
+        run_linreg(args)
+        run_kmeans(args)
     elif args.algo == "tree":
         run_tree(args)
     elif args.algo == "linreg":
