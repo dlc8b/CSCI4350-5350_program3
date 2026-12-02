@@ -3,9 +3,38 @@
 import argparse
 import math
 from data_utils import read_csv, accuracy, rmse, r2, standardize, purity
-from decision_tree import # ADD FUNCTION OR CLASS HERE
+from decision_tree import make_tree, predict_tree, print_tree
 from linear_regression import recipe, predict, gradient_descent, convert_coefficients
 from kmeans import kmeans, elbow
+
+
+# identifier for file names and column names for each algorithm
+TREE_TRAIN = "loan_train.csv"
+TREE_TEST = "loan_test.csv"
+TREE_TARGET = "approved"
+TREE_ID = "applicant_id"
+
+LINREG_TRAIN = "house_train.csv"
+LINREG_TEST = "house_test.csv"
+LINREG_TARGET = "price_k"
+LINREG_ID = None
+
+KMEANS_FILE = "customers.csv"
+KMEANS_SEGMENTS = "customers_true_segments.csv"
+KMEANS_ID = "customer_no"
+
+
+def make_drop_list(args, id_column):
+    # build the list of columns to leave out, from --drop and --drop-id
+    drop_list = []
+    if args.drop is not None:
+        for name in args.drop.split(","):
+            drop_list.append(name.strip())
+    if args.drop_id:
+        drop_list.append(id_column)
+    return drop_list
+
+
 
 def main():
     parser = argparse.ArgumentParser(description="run an assignment experiment")
