@@ -50,46 +50,21 @@ def run_tree_experiment(train_rows, test_rows, criterion="gain", drop_id=False, 
         dropList.append(TREE_ID)
 
     #get the feature columns
-    features = get_features(
-        train_rows,
-        TREE_TARGET,
-        dropList
-    )
+    features = get_features(train_rows,TREE_TARGET,dropList)
 
     #build the decision tree
-    tree = make_tree(
-        train_rows,
-        features,
-        TREE_TARGET,
-        criterion,
-        max_depth
-    )
+    tree = make_tree(train_rows,features, TREE_TARGET,criterion,max_depth)
 
     #get the actual answers
-    trainActual = [
-        row[TREE_TARGET]
-        for row in train_rows
-    ]
-
-    testActual = [
-        row[TREE_TARGET]
-        for row in test_rows
-    ]
+    trainActual = [row[TREE_TARGET]for row in train_rows]
+    testActual = [row[TREE_TARGET]for row in test_rows]
 
     #generate predictions
-    trainPredictions = [
-        predict_tree(tree, row)
-        for row in train_rows
-    ]
-
-    testPredictions = [
-        predict_tree(tree, row)
-        for row in test_rows
-    ]
+    trainPredictions = [predict_tree(tree, row)for row in train_rows]
+    testPredictions = [predict_tree(tree, row)for row in test_rows]
 
     #calculate accuracy
     trainAccuracy = accuracy(trainActual,trainPredictions)
-
     testAccuracy = accuracy(testActual,testPredictions)
 
     #count the tree nodes
@@ -99,10 +74,8 @@ def run_tree_experiment(train_rows, test_rows, criterion="gain", drop_id=False, 
     print(f"\nCriterion: {criterion}")
     print(f"Features: {features}")
     print(f"Maximum depth: {max_depth}")
-
     print(f"Training accuracy: {trainAccuracy *100:.1f}%")
     print(f"Testing accuracy: {testAccuracy *100:.1f}%")
-
     print(f"Tree nodes: {nodes}")
 
     # Print the tree if requested
@@ -133,8 +106,8 @@ def run_linreg(args):
     # read csv and assign variables
     train_rows = read_csv(LINREG_TRAIN)
     test_rows = read_csv(LINREG_TEST)
-    drop_list = make_drop_list(args, LINREG_ID)
-    features = get_features(train_rows, LINREG_TARGET, drop_list)
+    dropList = make_drop_list(args, LINREG_ID)
+    features = get_features(train_rows, LINREG_TARGET, dropList)
     # build x and y for both sets
     x_train = []
     y_train = []
@@ -147,7 +120,7 @@ def run_linreg(args):
 
 #run the model on the training and testing data, and calculate RMSE and R^2 for both sets
 def run_tree(args):
-    # Read the training and testing data
+    #read the training and testing data
     trainRows = read_csv(TREE_TRAIN)
     testRows = read_csv(TREE_TEST)
 
@@ -191,8 +164,8 @@ def run_tree(args):
     else:
 
         #run one experiment using command-line arguments
-        drop_list = make_drop_list(args, TREE_ID)
-        features = get_features(trainRows,TREE_TARGET,drop_list)
+        dropList = make_drop_list(args, TREE_ID)
+        features = get_features(trainRows,TREE_TARGET,dropList)
         tree = make_tree(trainRows,features,TREE_TARGET,args.criterion,args.max_depth)
 
         #actual answers
