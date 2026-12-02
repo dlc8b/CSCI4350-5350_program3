@@ -14,7 +14,7 @@ def is_number(value):
     try:
         float(value)
         return True
-    except (TypeError, print("value is not applicable")):
+    except (print("value is not applicable")):
         return False
 
 
